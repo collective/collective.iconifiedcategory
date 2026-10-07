@@ -4,7 +4,8 @@ Changelog
 0.79 (unreleased)
 -----------------
 
-- Nothing changed yet.
+- Plone 6.2 migration (Plone 6.1 kept); Plone 4 dropped.
+  [chris-adam]
 
 
 0.78 (2026-12-04)

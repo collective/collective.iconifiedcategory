@@ -30,8 +30,8 @@ from natsort import natsorted
 from plone import api
 from plone.app.contenttypes.interfaces import IFile
 from plone.app.contenttypes.interfaces import IImage
+from plone.base.utils import safe_text
 from plone.memoize import ram
-from Products.CMFPlone.utils import safe_unicode
 from time import time
 from zope.annotation import IAnnotations
 from zope.component import getAdapter
@@ -207,7 +207,7 @@ def update_all_categorized_elements(container, limited=False, sort=True, optimiz
     categories = {}
     category_infos_cache = {}
     for obj in container.objectValues():
-        if hasattr(obj, 'content_category'):
+        if getattr(obj, "content_category", None):
             if not optimized or obj.content_category not in categories:
                 try:
                     category = get_category_object(obj, obj.content_category)
@@ -262,8 +262,10 @@ def sort_categorized_elements(context):
     try:
         elements = natsorted(
             list(context.categorized_elements.items()),
-            key=lambda x: (ordered_categories[x[1]['category_uid']],
-                           safe_unicode(x[1]['title'].lower()),),
+            key=lambda x: (
+                ordered_categories[x[1]["category_uid"]],
+                safe_text(x[1]["title"].lower()),
+            ),
         )
     except KeyError:
         return
