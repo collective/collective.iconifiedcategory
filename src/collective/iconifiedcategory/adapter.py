@@ -192,7 +192,7 @@ class CategorizedObjectInfoAdapter(object):
             ),
             IIndexableObject,
         )
-        return wrapper.allowedRolesAndUsers
+        return list(wrapper.allowedRolesAndUsers)
 
 
 class CategorizedObjectPrintableAdapter(object):
