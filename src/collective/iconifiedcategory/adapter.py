@@ -205,8 +205,14 @@ class CategorizedObjectInfoAdapter(object):
     def _allowedRolesAndUsers(self):
         catalog = api.portal.get_tool('portal_catalog')
         # use self.context that is acquisition wrapped, need this to get every local_roles
-        wrapper = queryMultiAdapter((self.context, catalog, ), IIndexableObject)
-        return wrapper.allowedRolesAndUsers
+        wrapper = queryMultiAdapter(
+            (
+                self.context,
+                catalog,
+            ),
+            IIndexableObject,
+        )
+        return list(wrapper.allowedRolesAndUsers)
 
 
 class CategorizedObjectPrintableAdapter(object):
