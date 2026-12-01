@@ -5,11 +5,12 @@ from collective.iconifiedcategory.interfaces import IIconifiedCategorySettings
 from plone import api
 
 
-# formats that may be selected in ICategorize.accepted_formats with their content types
+# formats that may be selected in ICategorize.accepted_formats,
+# with their title and content types
 ACCEPTED_FORMATS = OrderedDict([
-    ('pdf', ('application/pdf', )),
-    ('odt', ('application/vnd.oasis.opendocument.text', )),
-    ('ods', ('application/vnd.oasis.opendocument.spreadsheet', )),
+    ('pdf', (u'Adobe PDF (.pdf)', ('application/pdf', ))),
+    ('odt', (u'LibreOffice Writer (.odt)', ('application/vnd.oasis.opendocument.text', ))),
+    ('ods', (u'LibreOffice Calc (.ods)', ('application/vnd.oasis.opendocument.spreadsheet', ))),
 ])
 
 

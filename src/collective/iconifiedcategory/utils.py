@@ -525,9 +525,11 @@ def is_file_type(portal_type):
     return False
 
 
-def accepted_formats_label(category):
-    """Formats accepted by p_category (ICategorize.accepted_formats) to display, like "PDF, ODS"."""
-    return ', '.join(str(name).upper() for name in category.accepted_formats or [])
+def accepted_formats_label(category, long_format=False):
+    """Formats accepted by p_category (ICategorize.accepted_formats) to display,
+       like ".pdf, .ods" or, when p_long_format, "Adobe PDF (.pdf), LibreOffice Calc (.ods)"."""
+    return u', '.join(long_format and ACCEPTED_FORMATS[name][0] or u'.{0}'.format(name)
+                      for name in category.accepted_formats or [] if name in ACCEPTED_FORMATS)
 
 
 def is_accepted_format(category, content_type):
@@ -536,7 +538,7 @@ def is_accepted_format(category, content_type):
     if not category.accepted_formats:
         return True
     return content_type in [accepted_content_type for name in category.accepted_formats
-                            for accepted_content_type in ACCEPTED_FORMATS.get(name, ())]
+                            for accepted_content_type in ACCEPTED_FORMATS.get(name, (None, ()))[1]]
 
 
 def validate_file_format(data):
@@ -560,7 +562,7 @@ def validate_file_format(data):
         category = get_category_object(context, data.content_category)
         if not is_accepted_format(category, contentType):
             raise Invalid(_(u"You must select a file in one of these formats: ${formats}!",
-                            mapping={'formats': accepted_formats_label(category)}))
+                            mapping={'formats': accepted_formats_label(category, long_format=True)}))
 
 
 # BBB, the file used to be checked to be a PDF (former ICategorize.only_pdf)

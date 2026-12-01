@@ -342,13 +342,13 @@ class TestIconifiedCategorization(BaseTestCase, unittest.TestCase):
         category.accepted_formats = ['pdf']
         errors = invariants.validate(data)
         self.assertEqual(errors[0].message, u'You must select a file in one of these formats: ${formats}!')
-        self.assertEqual(errors[0].message.mapping, {'formats': 'PDF'})
+        self.assertEqual(errors[0].message.mapping, {'formats': u'Adobe PDF (.pdf)'})
         request.form['form.widgets.file'].headers['content-type'] = 'application/pdf'
         self.assertFalse(invariants.validate(data))
         # ODT or ODS needed
         category.accepted_formats = ['odt', 'ods']
         errors = invariants.validate(data)
-        self.assertEqual(errors[0].message.mapping, {'formats': 'ODT, ODS'})
+        self.assertEqual(errors[0].message.mapping, {'formats': u'LibreOffice Writer (.odt), LibreOffice Calc (.ods)'})
         request.form['form.widgets.file'].headers['content-type'] = 'application/vnd.oasis.opendocument.spreadsheet'
         self.assertFalse(invariants.validate(data))
         # no file in request
@@ -368,6 +368,6 @@ class TestIconifiedCategorization(BaseTestCase, unittest.TestCase):
         # PDF needed
         category.accepted_formats = ['pdf']
         errors = invariants.validate(data)
-        self.assertEqual(errors[0].message.mapping, {'formats': 'PDF'})
+        self.assertEqual(errors[0].message.mapping, {'formats': u'Adobe PDF (.pdf)'})
         obj.file = self.file_pdf
         self.assertFalse(invariants.validate(data))

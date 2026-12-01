@@ -17,8 +17,8 @@ import html
 
 
 def _accepted_formats_suffix(category):
-    """" [PDF, ODS!]" when p_category only accepts some formats."""
-    label = utils.accepted_formats_label(category)
+    """" [.pdf, .ods!]" when p_category only accepts some formats."""
+    label = str(utils.accepted_formats_label(category))
     return label and ' [{0}!]'.format(label) or ''
 
 
@@ -133,7 +133,8 @@ class AcceptedFormatsVocabulary(object):
 
     def __call__(self, context):
         return SimpleVocabulary(
-            [SimpleVocabulary.createTerm(name, name, name.upper()) for name in ACCEPTED_FORMATS])
+            [SimpleVocabulary.createTerm(name, name, title) for name, (title, content_types)
+             in ACCEPTED_FORMATS.items()])
 
 
 class ShowPreviewVocabulary(object):

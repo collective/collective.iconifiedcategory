@@ -206,9 +206,11 @@ class TestUtils(BaseTestCase):
 
     def test_accepted_formats_label(self):
         category = self.portal.config['group-1']['category-1-1']
-        self.assertEqual(utils.accepted_formats_label(category), '')
+        self.assertEqual(utils.accepted_formats_label(category), u'')
         category.accepted_formats = ['pdf', 'ods']
-        self.assertEqual(utils.accepted_formats_label(category), 'PDF, ODS')
+        self.assertEqual(utils.accepted_formats_label(category), u'.pdf, .ods')
+        self.assertEqual(utils.accepted_formats_label(category, long_format=True),
+                         u'Adobe PDF (.pdf), LibreOffice Calc (.ods)')
 
     def test_is_accepted_format(self):
         category = self.portal.config['group-1']['category-1-1']

@@ -112,7 +112,7 @@ class TestVocabularies(unittest.TestCase):
              'Category 2-3', 'Subcategory 2-3-2', 'Subcategory 2-3-1',
              'Category 1-2', 'Subcategory 1-2-2', 'Subcategory 1-2-1',
              'Category 2-2', 'Subcategory 2-2-2', 'Subcategory 2-2-1',
-             'Category 1-1 [PDF!]', 'Subcategory 1-1-2', 'Subcategory 1-1-1 [PDF, ODS!]',
+             'Category 1-1 [.pdf!]', 'Subcategory 1-1-2', 'Subcategory 1-1-1 [.pdf, .ods!]',
              'Category 2-1', 'Subcategory 2-1-2', 'Subcategory 2-1-1'])
 
     def test_category_title_show_preview_vocabulary(self):
@@ -134,7 +134,7 @@ class TestVocabularies(unittest.TestCase):
              'Category 2-3', 'Subcategory 2-3-2', 'Subcategory 2-3-1',
              'Category 1-2', 'Subcategory 1-2-2', 'Subcategory 1-2-1',
              'Category 2-2', 'Subcategory 2-2-2', 'Subcategory 2-2-1',
-             'Category 1-1 [Preview!]', 'Subcategory 1-1-2', 'Subcategory 1-1-1 [PDF!] [Preview!]',
+             'Category 1-1 [Preview!]', 'Subcategory 1-1-2', 'Subcategory 1-1-1 [.pdf!] [Preview!]',
              'Category 2-1', 'Subcategory 2-1-2', 'Subcategory 2-1-1'])
 
     def test_accepted_formats_vocabulary(self):
@@ -143,7 +143,9 @@ class TestVocabularies(unittest.TestCase):
             name='collective.iconifiedcategory.accepted_formats_vocabulary',
         )
         self.assertEqual([(t.value, t.title) for t in vocabulary(self.portal)],
-                         [('pdf', 'PDF'), ('odt', 'ODT'), ('ods', 'ODS')])
+                         [('pdf', u'Adobe PDF (.pdf)'),
+                          ('odt', u'LibreOffice Writer (.odt)'),
+                          ('ods', u'LibreOffice Calc (.ods)')])
 
     def test_every_categories_vocabulary(self):
         vocabulary = getUtility(
