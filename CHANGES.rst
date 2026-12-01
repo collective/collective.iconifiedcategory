@@ -4,6 +4,16 @@ Changelog
 0.78 (unreleased)
 -----------------
 
+- Optimized `utils.update_all_categorized_elements` (from 35% faster for
+  5 elements to 55% faster for 250 elements),
+  category objects and category related infos (`icon_url`, `*_activated`, ...)
+  are now computed once by category instead of for every element.
+  Added parameter `optimized=True`, when `False`, nothing is cached.
+  The `IIconifiedInfos` adapter is now looked up for every element instead
+  of changing the context of the first adapter.
+  `CategorizedObjectInfoAdapter._get_basic_infos` is split, category related
+  infos are computed by `_get_category_infos`.
+  [gbastien]
 - Replaced category field `only_pdf` by `accepted_formats`, a multiselect of the
   formats (PDF, ODT, ODS, see `config.ACCEPTED_FORMATS`) a categorized file may use,
   every format is accepted when nothing is selected.  They are displayed with their
@@ -13,7 +23,6 @@ Changelog
   and `utils.accepted_formats_label`.  Upgrade step to `2108` sets `accepted_formats`
   to `['pdf']` when `only_pdf` was `True` and removes `only_pdf`.
   [gbastien]
-
 
 0.77 (2026-11-16)
 -----------------
