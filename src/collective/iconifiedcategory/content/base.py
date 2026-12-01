@@ -9,6 +9,7 @@ Created by mpeeters
 
 from collective.iconifiedcategory import _
 from plone.autoform import directives as form
+from z3c.form.browser.checkbox import CheckBoxFieldWidget
 from z3c.form.browser.radio import RadioFieldWidget
 from zope import schema
 from zope.interface import Interface
@@ -79,10 +80,13 @@ class ICategorize(Interface):
         required=False,
     )
 
-    form.widget('only_pdf', RadioFieldWidget)
-    only_pdf = schema.Bool(
-        title=_(u'Only PDF?'),
-        default=False,
+    form.widget('accepted_formats', CheckBoxFieldWidget, multiple='multiple')
+    accepted_formats = schema.List(
+        title=_(u'Accepted formats'),
+        description=_(u'Only files of the selected formats may use this category, '
+                      u'every format is accepted when nothing is selected.'),
+        value_type=schema.Choice(vocabulary='collective.iconifiedcategory.accepted_formats_vocabulary'),
+        default=[],
         required=False,
     )
 

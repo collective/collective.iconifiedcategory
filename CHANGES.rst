@@ -14,6 +14,15 @@ Changelog
   `CategorizedObjectInfoAdapter._get_basic_infos` is split, category related
   infos are computed by `_get_category_infos`.
   [gbastien]
+- Replaced category field `only_pdf` by `accepted_formats`, a multiselect of the
+  formats (PDF, ODT, ODS, see `config.ACCEPTED_FORMATS`) a categorized file may use,
+  every format is accepted when nothing is selected.  They are displayed with their
+  extension after the category title (` [.pdf, .ods!]`) and with their title in the
+  upload error message (`Adobe PDF (.pdf), LibreOffice Calc (.ods)`).  `utils.validateFileIsPDF` is
+  renamed `utils.validate_file_format` (BBB alias kept), added `utils.is_accepted_format`
+  and `utils.accepted_formats_label`.  Upgrade step to `2108` sets `accepted_formats`
+  to `['pdf']` when `only_pdf` was `True` and removes `only_pdf`.
+  [gbastien]
 
 0.77 (2026-11-16)
 -----------------

@@ -224,9 +224,13 @@ msgstr "Cet élément ne peut pas être converti dans un format imprimable"
 msgid "Nothing."
 msgstr "Aucun élément."
 
-#: ../content/base.py:84
-msgid "Only PDF?"
-msgstr "Format PDF requis?"
+#: ../content/base.py:85
+msgid "Accepted formats"
+msgstr "Formats acceptés"
+
+#: ../content/base.py:86
+msgid "Only files of the selected formats may use this category, every format is accepted when nothing is selected."
+msgstr "Seuls les fichiers des formats sélectionnés peuvent utiliser cette catégorie, tous les formats sont acceptés si aucun n'est sélectionné."
 
 #: ../content/category.py:28
 msgid "Please use an image with size of 16x16, if different, the image will be reduced when displayed but this could be not optimal."
@@ -337,8 +341,8 @@ msgid "Yes and hide download icon"
 msgstr "oui et limiter l'accès au téléchargement"
 
 #: ../utils.py:535
-msgid "You must select a PDF file!"
-msgstr "La catégorie sélectionnée requiert l'utilisation d'un fichier au format PDF uniquement!"
+msgid "You must select a file in one of these formats: ${formats}!"
+msgstr "La catégorie sélectionnée requiert un fichier dans un de ces formats : ${formats} !"
 
 #: ../configure.zcml:32
 msgid "collective.iconifiedcategory"

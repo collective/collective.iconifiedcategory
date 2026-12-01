@@ -94,16 +94,16 @@ class TestVocabularies(unittest.TestCase):
         ]
         self.assertListEqual(sorted(expected), sorted(terms))
 
-    def test_category_title_only_pdf_vocabulary(self):
+    def test_category_title_accepted_formats_vocabulary(self):
         vocabulary = getUtility(
             IVocabularyFactory,
             name='collective.iconifiedcategory.categories',
         )
-        # change only_pdf to True for a category and a subcategory
+        # define accepted_formats for a category and a subcategory
         cat = self.portal.config['group-1']['category-1-1']
-        cat.only_pdf = True
+        cat.accepted_formats = ['pdf']
         subcat = self.portal.config['group-1']['category-1-1']['subcategory-1-1-1']
-        subcat.only_pdf = True
+        subcat.accepted_formats = ['pdf', 'ods']
 
         terms = [t.title for t in vocabulary(self.portal)]
         self.assertEqual(
@@ -112,7 +112,7 @@ class TestVocabularies(unittest.TestCase):
              'Category 2-3', 'Subcategory 2-3-2', 'Subcategory 2-3-1',
              'Category 1-2', 'Subcategory 1-2-2', 'Subcategory 1-2-1',
              'Category 2-2', 'Subcategory 2-2-2', 'Subcategory 2-2-1',
-             'Category 1-1 [PDF!]', 'Subcategory 1-1-2', 'Subcategory 1-1-1 [PDF!]',
+             'Category 1-1 [.pdf!]', 'Subcategory 1-1-2', 'Subcategory 1-1-1 [.pdf, .ods!]',
              'Category 2-1', 'Subcategory 2-1-2', 'Subcategory 2-1-1'])
 
     def test_category_title_show_preview_vocabulary(self):
@@ -120,11 +120,11 @@ class TestVocabularies(unittest.TestCase):
             IVocabularyFactory,
             name='collective.iconifiedcategory.categories',
         )
-        # change only_pdf to True for a category and a subcategory
+        # define show_preview for a category and a subcategory
         cat = self.portal.config['group-1']['category-1-1']
         cat.show_preview = 1
         subcat = self.portal.config['group-1']['category-1-1']['subcategory-1-1-1']
-        subcat.only_pdf = True
+        subcat.accepted_formats = ['pdf']
         subcat.show_preview = 2
 
         terms = [t.title for t in vocabulary(self.portal)]
@@ -134,8 +134,18 @@ class TestVocabularies(unittest.TestCase):
              'Category 2-3', 'Subcategory 2-3-2', 'Subcategory 2-3-1',
              'Category 1-2', 'Subcategory 1-2-2', 'Subcategory 1-2-1',
              'Category 2-2', 'Subcategory 2-2-2', 'Subcategory 2-2-1',
-             'Category 1-1 [Preview!]', 'Subcategory 1-1-2', 'Subcategory 1-1-1 [PDF!] [Preview!]',
+             'Category 1-1 [Preview!]', 'Subcategory 1-1-2', 'Subcategory 1-1-1 [.pdf!] [Preview!]',
              'Category 2-1', 'Subcategory 2-1-2', 'Subcategory 2-1-1'])
+
+    def test_accepted_formats_vocabulary(self):
+        vocabulary = getUtility(
+            IVocabularyFactory,
+            name='collective.iconifiedcategory.accepted_formats_vocabulary',
+        )
+        self.assertEqual([(t.value, t.title) for t in vocabulary(self.portal)],
+                         [('pdf', u'Adobe PDF (.pdf)'),
+                          ('odt', u'LibreOffice Writer (.odt)'),
+                          ('ods', u'LibreOffice Calc (.ods)')])
 
     def test_every_categories_vocabulary(self):
         vocabulary = getUtility(

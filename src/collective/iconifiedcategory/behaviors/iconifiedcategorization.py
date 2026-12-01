@@ -10,7 +10,7 @@ Created by mpeeters
 from Acquisition import aq_base
 from collective.iconifiedcategory import _
 from collective.iconifiedcategory.utils import get_category_object
-from collective.iconifiedcategory.utils import validateFileIsPDF
+from collective.iconifiedcategory.utils import validate_file_format
 from collective.iconifiedcategory.widget.widget import CategoryTitleFieldWidget
 from collective.z3cform.select2.widget.widget import SingleSelect2FieldWidget
 from plone.autoform import directives as form
@@ -48,8 +48,8 @@ class IIconifiedCategorization(Interface):
     )
 
     @invariant
-    def validateFileIsPDFInvariant(data):
-        validateFileIsPDF(data)
+    def validate_file_format_invariant(data):
+        validate_file_format(data)
 
 
 class IIconifiedCategorizationMarker(Interface):
