@@ -1,7 +1,7 @@
 *** Settings ***
 Documentation  Status icons of the categorized elements tab (F17): a click changes the status of the element
 ...            (AJAX call to @@iconified-<status>) when the option is on in its category group, the status persists.
-...            Version-independent: Plone selectors are in ui_plone*.robot.
+...            Plone selectors are in ui_plone6.robot.
 Resource  iconifiedcategory.robot
 Test Setup  Open a manager browser on a folder
 Test Teardown  Close all browsers

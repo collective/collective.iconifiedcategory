@@ -1,7 +1,7 @@
 *** Settings ***
 Documentation  Categorized elements of a folder: summary below the content (F13, F7), tooltip of a
 ...            category (F14), manage link (F15) and categorized elements tab (F16).
-...            Version-independent: Plone selectors are in ui_plone*.robot.
+...            Plone selectors are in ui_plone6.robot.
 Resource  iconifiedcategory.robot
 Test Setup  Open a manager browser on a folder
 Test Teardown  Close all browsers

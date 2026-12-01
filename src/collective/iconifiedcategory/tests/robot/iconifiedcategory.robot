@@ -1,10 +1,9 @@
 *** Settings ***
-Documentation  collective.iconifiedcategory keywords, built on the ui_plone${PLONE_MAJOR}.robot keywords.
-...            Robot Framework 3.1 syntax (FOR ... END; shared with the Plone 4.3 environment, RF 3.2.2).
+Documentation  collective.iconifiedcategory keywords, built on the ui_plone6.robot keywords.
 ...            Test fixture (testing profile): ${PLONE_URL}/config with "Group 1" and "Group 2"
 ...            (to be printed option on), categories "Category <group>-<1..3>" (predefined title = title),
 ...            subcategories "Subcategory <group>-<category>-<1..2>". Document and File are categorized.
-Resource  ui_plone${PLONE_MAJOR}.robot
+Resource  ui_plone6.robot
 # Create categorized content, set attributes (testing.py)
 Library  Remote  ${PLONE_URL}/IconifiedCategoryRobotRemote  WITH NAME  IconifiedCategoryRemote
 
