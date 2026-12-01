@@ -4,15 +4,6 @@ Changelog
 0.78 (unreleased)
 -----------------
 
-- Nothing changed yet.
-
-
-0.77 (2026-11-16)
------------------
-
-- Used `self.request` instead of `self.table.request` in iconified columns `alt`
-  so a column can be used without table (mainly in tests).
-  [sgeulette]
 - Optimized `utils.update_all_categorized_elements` (from 35% faster for
   5 elements to 55% faster for 250 elements),
   category objects and category related infos (`icon_url`, `*_activated`, ...)
@@ -23,6 +14,13 @@ Changelog
   `CategorizedObjectInfoAdapter._get_basic_infos` is split, category related
   infos are computed by `_get_category_infos`.
   [gbastien]
+
+0.77 (2026-11-16)
+-----------------
+
+- Used `self.request` instead of `self.table.request` in iconified columns `alt`
+  so a column can be used without table (mainly in tests).
+  [sgeulette]
 
 0.76 (2026-07-31)
 -----------------
