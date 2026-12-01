@@ -31,7 +31,6 @@ setup(
         "Framework :: Plone :: Addon",
         "Programming Language :: Python",
         "Programming Language :: Python :: 3",
-        "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
@@ -46,7 +45,7 @@ setup(
     packages=find_packages('src', exclude=['ez_setup']),
     package_dir={'': 'src'},
     include_package_data=True,
-    python_requires=">=3.10",
+    python_requires=">=3.11",
     zip_safe=False,
     install_requires=[
         'collective.eeafaceted.z3ctable>2.17',
