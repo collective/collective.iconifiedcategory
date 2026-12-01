@@ -1,7 +1,7 @@
 *** Settings ***
 Documentation  Categories configuration: types hierarchy through the UI (F3), category forms hiding the fields
 ...            of the options off in the group (F18), update of the categorized elements (F19), control panel (F12).
-...            Version-independent: Plone selectors are in ui_plone*.robot.
+...            Plone selectors are in ui_plone6.robot.
 Resource  iconifiedcategory.robot
 Test Setup  Open a manager browser on a folder
 Test Teardown  Close all browsers
