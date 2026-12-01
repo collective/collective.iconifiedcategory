@@ -1,10 +1,16 @@
 Changelog
 =========
 
-0.78 (unreleased)
------------------
+1.0.0 (unreleased)
+------------------
 
-- Nothing changed yet.
+- Migrated to Plone 6.2 / Python 3 (Plone 4 dropped), based on the work
+  started by @laulaz on `python3`.
+  [laulaz, chris-adam]
+- Dropped support for Plone versions below 6.2.
+  [chris-adam]
+- Dropped support for Python 3.10.
+  [chris-adam]
 
 
 0.77 (2026-11-16)
