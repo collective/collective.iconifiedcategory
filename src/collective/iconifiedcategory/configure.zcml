@@ -83,6 +83,11 @@
     name="collective.iconifiedcategory.show_preview_vocabulary"
     factory=".vocabularies.ShowPreviewVocabulary" />
 
+  <utility
+    provides="zope.schema.interfaces.IVocabularyFactory"
+    name="collective.iconifiedcategory.accepted_formats_vocabulary"
+    factory=".vocabularies.AcceptedFormatsVocabulary" />
+
   <!-- indexes -->
   <adapter
     name="enabled"

@@ -9,10 +9,17 @@ Created by mpeeters
 
 from collective.iconifiedcategory import _
 from collective.iconifiedcategory import utils
+from collective.iconifiedcategory.config import ACCEPTED_FORMATS
 from imio.helpers.content import find
 from zope.schema.vocabulary import SimpleVocabulary
 
 import html
+
+
+def _accepted_formats_suffix(category):
+    """" [PDF, ODS!]" when p_category only accepts some formats."""
+    label = utils.accepted_formats_label(category)
+    return label and ' [{0}!]'.format(label) or ''
 
 
 class CategoryVocabulary(object):
@@ -44,9 +51,7 @@ class CategoryVocabulary(object):
                 category_id = category.UID()
             else:
                 category_id = utils.calculate_category_id(category)
-            category_title = html.escape(category.Title())
-            if category.only_pdf:
-                category_title = category_title + ' [PDF!]'
+            category_title = html.escape(category.Title()) + _accepted_formats_suffix(category)
             if category.show_preview != 0:
                 category_title = category_title + ' [Preview!]'
             terms.append(SimpleVocabulary.createTerm(
@@ -61,9 +66,7 @@ class CategoryVocabulary(object):
                     subcategory_id = subcategory.UID()
                 else:
                     subcategory_id = utils.calculate_category_id(subcategory)
-                subcategory_title = html.escape(subcategory.Title())
-                if subcategory.only_pdf:
-                    subcategory_title = subcategory_title + ' [PDF!]'
+                subcategory_title = html.escape(subcategory.Title()) + _accepted_formats_suffix(subcategory)
                 if subcategory.show_preview != 0:
                     subcategory_title = subcategory_title + ' [Preview!]'
                 terms.append(SimpleVocabulary.createTerm(
@@ -124,6 +127,13 @@ class EveryCategoryTitleVocabulary(CategoryTitleVocabulary):
         return super(EveryCategoryTitleVocabulary, self).__call__(
             context,
             only_enabled=only_enabled)
+
+
+class AcceptedFormatsVocabulary(object):
+
+    def __call__(self, context):
+        return SimpleVocabulary(
+            [SimpleVocabulary.createTerm(name, name, name.upper()) for name in ACCEPTED_FORMATS])
 
 
 class ShowPreviewVocabulary(object):

@@ -4,7 +4,13 @@ Changelog
 0.78 (unreleased)
 -----------------
 
-- Nothing changed yet.
+- Replaced category field `only_pdf` by `accepted_formats`, a multiselect of the
+  formats (PDF, ODT, ODS, see `config.ACCEPTED_FORMATS`) a categorized file may use,
+  every format is accepted when nothing is selected.  `utils.validateFileIsPDF` is
+  renamed `utils.validate_file_format` (BBB alias kept), added `utils.is_accepted_format`
+  and `utils.accepted_formats_label`.  Upgrade step to `2108` sets `accepted_formats`
+  to `['pdf']` when `only_pdf` was `True` and removes `only_pdf`.
+  [gbastien]
 
 
 0.77 (2026-11-16)

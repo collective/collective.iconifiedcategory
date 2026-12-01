@@ -320,10 +320,10 @@ class TestIconifiedCategorization(BaseTestCase, unittest.TestCase):
             content_category='unexisting_content_category_uid')
         self.assertTrue(obj)
 
-    def test_only_pdf_invariant(self):
-        """When category.only_pdf is True, categorized file may only be a PDF file."""
+    def test_accepted_formats_invariant(self):
+        """When category.accepted_formats is defined, categorized file must be in one of these formats."""
         category = self.portal.config['group-1']['category-1-1']
-        category.only_pdf = False
+        category.accepted_formats = []
         content_category_id = calculate_category_id(category)
         invariants = validator.InvariantsValidator(
             None, None, None, IIconifiedCategorization, None)
@@ -339,15 +339,23 @@ class TestIconifiedCategorization(BaseTestCase, unittest.TestCase):
         request['PUBLISHED'] = view
         self.assertFalse(invariants.validate(data))
         # PDF needed
-        category.only_pdf = True
+        category.accepted_formats = ['pdf']
         errors = invariants.validate(data)
-        self.assertEqual(errors[0].message, u'You must select a PDF file!')
+        self.assertEqual(errors[0].message, u'You must select a file in one of these formats: ${formats}!')
+        self.assertEqual(errors[0].message.mapping, {'formats': 'PDF'})
         request.form['form.widgets.file'].headers['content-type'] = 'application/pdf'
+        self.assertFalse(invariants.validate(data))
+        # ODT or ODS needed
+        category.accepted_formats = ['odt', 'ods']
+        errors = invariants.validate(data)
+        self.assertEqual(errors[0].message.mapping, {'formats': 'ODT, ODS'})
+        request.form['form.widgets.file'].headers['content-type'] = 'application/vnd.oasis.opendocument.spreadsheet'
+        self.assertFalse(invariants.validate(data))
         # no file in request
         request.form = {}
         self.assertFalse(invariants.validate(data))
         # editing a stored element
-        category.only_pdf = False
+        category.accepted_formats = []
         obj = api.content.create(
             id='file2',
             type='File',
@@ -358,8 +366,8 @@ class TestIconifiedCategorization(BaseTestCase, unittest.TestCase):
         request['PUBLISHED'] = view
         self.assertFalse(invariants.validate(data))
         # PDF needed
-        category.only_pdf = True
+        category.accepted_formats = ['pdf']
         errors = invariants.validate(data)
-        self.assertEqual(errors[0].message, u'You must select a PDF file!')
+        self.assertEqual(errors[0].message.mapping, {'formats': 'PDF'})
         obj.file = self.file_pdf
         self.assertFalse(invariants.validate(data))

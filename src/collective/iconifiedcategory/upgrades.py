@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
+from Acquisition import aq_base
 from collective.iconifiedcategory import logger
+from collective.iconifiedcategory.content.category import ICategory
+from collective.iconifiedcategory.content.subcategory import ISubcategory
 from collective.iconifiedcategory.interfaces import IIconifiedInfos
 from collective.iconifiedcategory.utils import update_all_categorized_elements
 from imio.helpers.setup import load_type_from_package
@@ -240,3 +243,18 @@ def upgrade_to_2107(context):
             parent.categorized_elements[obj_uid]['approved_activated'] = False
             parent._p_changed = True
     pghandler.finish()
+
+
+def upgrade_to_2108(context):
+    """Replace only_pdf by accepted_formats on categories and subcategories."""
+    catalog = api.portal.get_tool('portal_catalog')
+    brains = catalog.unrestrictedSearchResults(
+        object_provides=[ICategory.__identifier__, ISubcategory.__identifier__])
+    logger.info('Replacing "only_pdf" by "accepted_formats" for {0} categories...'.format(len(brains)))
+    for brain in brains:
+        category = brain._unrestrictedGetObject()
+        only_pdf = getattr(aq_base(category), 'only_pdf', False)
+        category.accepted_formats = only_pdf and ['pdf'] or []
+        if base_hasattr(category, 'only_pdf'):
+            delattr(category, 'only_pdf')
+    logger.info('Done.')

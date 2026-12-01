@@ -1,7 +1,16 @@
 # -*- coding: utf-8 -*-
 
+from collections import OrderedDict
 from collective.iconifiedcategory.interfaces import IIconifiedCategorySettings
 from plone import api
+
+
+# formats that may be selected in ICategorize.accepted_formats with their content types
+ACCEPTED_FORMATS = OrderedDict([
+    ('pdf', ('application/pdf', )),
+    ('odt', ('application/vnd.oasis.opendocument.text', )),
+    ('ods', ('application/vnd.oasis.opendocument.spreadsheet', )),
+])
 
 
 def get_sort_categorized_tab():

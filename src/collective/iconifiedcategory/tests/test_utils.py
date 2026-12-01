@@ -204,6 +204,22 @@ class TestUtils(BaseTestCase):
         api.content.delete(subcategory)
         api.content.delete(category)
 
+    def test_accepted_formats_label(self):
+        category = self.portal.config['group-1']['category-1-1']
+        self.assertEqual(utils.accepted_formats_label(category), '')
+        category.accepted_formats = ['pdf', 'ods']
+        self.assertEqual(utils.accepted_formats_label(category), 'PDF, ODS')
+
+    def test_is_accepted_format(self):
+        category = self.portal.config['group-1']['category-1-1']
+        # every format is accepted when nothing selected
+        self.assertTrue(utils.is_accepted_format(category, 'text/plain'))
+        category.accepted_formats = ['pdf', 'ods']
+        self.assertTrue(utils.is_accepted_format(category, 'application/pdf'))
+        self.assertTrue(utils.is_accepted_format(category, 'application/vnd.oasis.opendocument.spreadsheet'))
+        self.assertFalse(utils.is_accepted_format(category, 'application/vnd.oasis.opendocument.text'))
+        self.assertFalse(utils.is_accepted_format(category, 'text/plain'))
+
     def test_calculate_filesize(self):
         self.assertEqual('100 B', utils.calculate_filesize(100))
         self.assertEqual('1 KB', utils.calculate_filesize(1024))

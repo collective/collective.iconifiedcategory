@@ -13,6 +13,7 @@ from collective.iconifiedcategory import _
 from collective.iconifiedcategory import CAT_SEPARATOR
 from collective.iconifiedcategory import CSS_SEPARATOR
 from collective.iconifiedcategory import logger
+from collective.iconifiedcategory.config import ACCEPTED_FORMATS
 from collective.iconifiedcategory.content.category import ICategory
 from collective.iconifiedcategory.content.categorygroup import ICategoryGroup
 from collective.iconifiedcategory.content.subcategory import ISubcategory
@@ -524,8 +525,23 @@ def is_file_type(portal_type):
     return False
 
 
-def validateFileIsPDF(data):
-    """May be used as helper in a invariant validator"""
+def accepted_formats_label(category):
+    """Formats accepted by p_category (ICategorize.accepted_formats) to display, like "PDF, ODS"."""
+    return ', '.join(str(name).upper() for name in category.accepted_formats or [])
+
+
+def is_accepted_format(category, content_type):
+    """Is a file of p_content_type accepted by p_category (ICategorize.accepted_formats)?
+       Every format is accepted when no format is selected."""
+    if not category.accepted_formats:
+        return True
+    return content_type in [accepted_content_type for name in category.accepted_formats
+                            for accepted_content_type in ACCEPTED_FORMATS.get(name, ())]
+
+
+def validate_file_format(data):
+    """May be used as helper in a invariant validator, the file must be
+       in a format accepted by the category (ICategorize.accepted_formats)."""
     def _get_content_type(data):
         """ """
         contentType = getattr(data, 'contentType', None)
@@ -537,14 +553,18 @@ def validateFileIsPDF(data):
                 contentType = getattr(file, 'contentType', None) or file.headers.get('content-type')
         return contentType
 
-    # check if file contentType is PDF only if used content_category requires it
     request = getRequest()
     context = data.__context__ or request.get('PUBLISHED').context
     contentType = _get_content_type(data)
-    if contentType is not None and contentType != 'application/pdf':
+    if contentType is not None:
         category = get_category_object(context, data.content_category)
-        if category.only_pdf:
-            raise Invalid(_(u"You must select a PDF file!"))
+        if not is_accepted_format(category, contentType):
+            raise Invalid(_(u"You must select a file in one of these formats: ${formats}!",
+                            mapping={'formats': accepted_formats_label(category)}))
+
+
+# BBB, the file used to be checked to be a PDF (former ICategorize.only_pdf)
+validateFileIsPDF = validate_file_format
 
 
 def _modified(obj, asdatetime=True):
