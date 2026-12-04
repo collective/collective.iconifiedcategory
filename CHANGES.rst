@@ -1,7 +1,7 @@
 Changelog
 =========
 
-0.78 (unreleased)
+0.78 (2026-12-04)
 -----------------
 
 - Optimized `utils.update_all_categorized_elements` (from 35% faster for
