@@ -4,7 +4,8 @@ Changelog
 0.79 (unreleased)
 -----------------
 
-- Nothing changed yet.
+- Display category infos on categorized item.
+  [chris-adam]
 
 
 0.78 (2026-12-04)
