@@ -13,9 +13,11 @@ from plone.memoize import ram
 from Products.Five import BrowserView
 
 
-css_pattern = (u".{0} {{ padding-left: 1.4em; background: "
-               u"transparent url('{1}') no-repeat top left; "
-               u"background-size: contain; }}")
+css_pattern = (
+    ".{0} {{ padding-left: 1.4em; background: "
+    "transparent url('{1}') no-repeat top left; "
+    "background-size: contain; }}"
+)
 
 
 def _categories_css_cachekey(method, portal):

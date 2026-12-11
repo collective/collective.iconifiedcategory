@@ -18,5 +18,12 @@ def test_suite():
         if name.startswith("test_") and name.endswith(".robot"):
             robottestsuite = robotsuite.RobotTestSuite(os.path.join("robot", name))
             robottestsuite.level = ROBOT_TEST_LEVEL
-            suite.addTests([layered(robottestsuite, layer=COLLECTIVE_ICONIFIED_CATEGORY_ACCEPTANCE_TESTING)])
+            suite.addTests(
+                [
+                    layered(
+                        robottestsuite,
+                        layer=COLLECTIVE_ICONIFIED_CATEGORY_ACCEPTANCE_TESTING,
+                    )
+                ]
+            )
     return suite
