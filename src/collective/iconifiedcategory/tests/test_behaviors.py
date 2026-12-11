@@ -364,8 +364,13 @@ class TestIconifiedCategorization(BaseTestCase, unittest.TestCase):
         # ODT or ODS needed
         category.accepted_formats = ['odt', 'ods']
         errors = invariants.validate(data)
-        self.assertEqual(errors[0].message.mapping, {'formats': u'LibreOffice Writer (.odt), LibreOffice Calc (.ods)'})
-        request.form['form.widgets.file'].headers['content-type'] = 'application/vnd.oasis.opendocument.spreadsheet'
+        self.assertEqual(
+            errors[0].args[0].mapping,
+            {"formats": "LibreOffice Writer (.odt), LibreOffice Calc (.ods)"},
+        )
+        request.form["form.widgets.file"].headers[
+            "content-type"
+        ] = "application/vnd.oasis.opendocument.spreadsheet"
         self.assertFalse(invariants.validate(data))
         # no file in request
         request.form = {}
