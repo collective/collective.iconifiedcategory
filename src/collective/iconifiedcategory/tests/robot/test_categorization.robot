@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation  Category field of the categorized content forms (F9, F7): category choice, predefined title.
-...            Plone selectors and the category widget are in ui_plone6.robot.
+...            Plone selectors and the category widget are in ui_plone.robot.
 Resource  iconifiedcategory.robot
 Test Setup  Open a manager browser on a folder
 Test Teardown  Close all browsers

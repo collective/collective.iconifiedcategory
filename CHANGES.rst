@@ -20,6 +20,8 @@ Changelog
 - Hid the uninstall profile from the site creation form, and tested that
   uninstalling removes the resource bundles.
   [chris-adam]
+- Renamed the robot UI keyword resource `ui_plone6.robot` to `ui_plone.robot`.
+  [chris-adam]
 
 
 0.78 (2026-12-04)

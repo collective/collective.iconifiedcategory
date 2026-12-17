@@ -1,7 +1,6 @@
 *** Settings ***
-Documentation  Plone 6 Classic UI keywords.
-...            Selectors checked on Plone 6.1 (collective.contact.contactlist, collective.iconifiedcategory).
-...            Category field: plone.app.z3cform Select2Widget (pat-select2, select2 3.5, same markup as Plone 4).
+Documentation  Plone 6.2 Classic UI keywords.
+...            Category field: plone.app.z3cform Select2Widget (pat-select2, select2 3.5).
 Resource  plone/app/robotframework/selenium.robot
 Resource  plone/app/robotframework/keywords.robot
 Library  Remote  ${PLONE_URL}/RobotRemote

@@ -1,9 +1,9 @@
 *** Settings ***
-Documentation  collective.iconifiedcategory keywords, built on the ui_plone6.robot keywords.
+Documentation  collective.iconifiedcategory keywords, built on the ui_plone.robot keywords.
 ...            Test fixture (testing profile): ${PLONE_URL}/config with "Group 1" and "Group 2"
 ...            (to be printed option on), categories "Category <group>-<1..3>" (predefined title = title),
 ...            subcategories "Subcategory <group>-<category>-<1..2>". Document and File are categorized.
-Resource  ui_plone6.robot
+Resource  ui_plone.robot
 # Create categorized content, set attributes (testing.py)
 Library  Remote  ${PLONE_URL}/IconifiedCategoryRobotRemote  WITH NAME  IconifiedCategoryRemote
 
