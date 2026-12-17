@@ -1,10 +1,27 @@
 Changelog
 =========
 
-0.79 (unreleased)
------------------
+1.0.0 (unreleased)
+------------------
 
-- Nothing changed yet.
+- Migrated to Plone 6.2 / Python 3 (Plone 4 dropped), based on the work
+  started by @laulaz on `python3`.
+  [laulaz, chris-adam]
+- Dropped support for Plone versions below 6.2.
+  [chris-adam]
+- Dropped support for Python 3.10.
+  [chris-adam]
+- Removed the `@@images` override of categories (`ImageDataModifiedImageScaling`):
+  plone.namedfile 6 already uses the icon file modification date.
+  [chris-adam]
+- Replaced the `more_infos.png` image of the "More infos" link by the
+  `info-square` icon of `@@iconresolver`.
+  [chris-adam]
+- Hid the uninstall profile from the site creation form, and tested that
+  uninstalling removes the resource bundles.
+  [chris-adam]
+- Renamed the robot UI keyword resource `ui_plone6.robot` to `ui_plone.robot`.
+  [chris-adam]
 
 
 0.78 (2026-12-04)
