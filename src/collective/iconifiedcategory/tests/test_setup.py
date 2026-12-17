@@ -24,6 +24,7 @@ RECORDS = (
     "filesizelimit",
 )
 RECORD_PREFIX = "collective.iconifiedcategory.interfaces.IIconifiedCategorySettings."
+BUNDLES = ("iconifiedcategory", "iconifiedcategory-dynamic")
 ACTIONS = (
     "object/iconifiedcategory",
     "object_buttons/update_categorized_elements",
@@ -47,6 +48,11 @@ def _configlets():
 def _records():
     registry = api.portal.get_tool("portal_registry")
     return [name for name in RECORDS if RECORD_PREFIX + name in registry]
+
+
+def _bundles():
+    registry = api.portal.get_tool("portal_registry")
+    return [name for name in BUNDLES if "plone.bundles/%s.enabled" % name in registry]
 
 
 class TestSetup(unittest.TestCase):
@@ -91,6 +97,7 @@ class TestSetup(unittest.TestCase):
 
     def test_registry(self):
         self.assertEqual(_records(), list(RECORDS))
+        self.assertEqual(_bundles(), list(BUNDLES))
 
     def test_actions(self):
         self.assertEqual(_actions(), list(ACTIONS))
@@ -133,6 +140,7 @@ class TestUninstall(unittest.TestCase):
     def test_registry(self):
         # Plone 6 uninstall profile removes the registry records
         self.assertEqual(_records(), [])
+        self.assertEqual(_bundles(), [])
 
     def test_actions(self):
         self.assertEqual(_actions(), [])

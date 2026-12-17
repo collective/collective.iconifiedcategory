@@ -17,6 +17,9 @@ Changelog
 - Replaced the `more_infos.png` image of the "More infos" link by the
   `info-square` icon of `@@iconresolver`.
   [chris-adam]
+- Hid the uninstall profile from the site creation form, and tested that
+  uninstalling removes the resource bundles.
+  [chris-adam]
 
 
 0.78 (2026-12-04)

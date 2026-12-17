@@ -2,6 +2,8 @@
 
 from plone import api
 from plone import namedfile
+from plone.base.interfaces import INonInstallable
+from zope.interface import implementer
 
 import os
 
@@ -62,3 +64,11 @@ def create_config(context):
                     container=category,
                     enabled=True,
                 )
+
+
+@implementer(INonInstallable)
+class HiddenProfiles(object):
+
+    def getNonInstallableProfiles(self):
+        """Hide the uninstall profile from the site creation form."""
+        return ["collective.iconifiedcategory:uninstall"]
