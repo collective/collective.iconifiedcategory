@@ -142,9 +142,7 @@ class TestCategorizedChildInfosView(TestCategorizedChildView):
             '<span title="Image description">ic\xf4ne1.png</span>' in result
         )
         # the more infos link icon comes from the icon resolver
-        self.assertIn(
-            'src="http://nohost/plone/@@iconresolver/info-square"', result
-        )
+        self.assertIn('src="http://nohost/plone/@@iconresolver/info-square"', result)
 
         # in case a file is too large, a warning is displayed
         # manipulate stored categorized_elements
