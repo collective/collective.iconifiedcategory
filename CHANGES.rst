@@ -14,6 +14,9 @@ Changelog
 - Removed the `@@images` override of categories (`ImageDataModifiedImageScaling`):
   plone.namedfile 6 already uses the icon file modification date.
   [chris-adam]
+- Replaced the `more_infos.png` image of the "More infos" link by the
+  `info-square` icon of `@@iconresolver`.
+  [chris-adam]
 
 
 0.78 (2026-12-04)

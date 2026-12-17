@@ -9,10 +9,6 @@
     name="collective.iconifiedcategory"
     directory="static"
     />
-  <browser:resourceDirectory
-    name="collective.iconifiedcategory.images"
-    directory="static/images"
-    />
 
   <!-- views -->
   <browser:page
