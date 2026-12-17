@@ -32,6 +32,7 @@ from plone.app.contenttypes.interfaces import IFile
 from plone.app.contenttypes.interfaces import IImage
 from plone.base.utils import safe_text
 from plone.memoize import ram
+from plone.namedfile.scaling import ImageScaling
 from time import time
 from zope.annotation import IAnnotations
 from zope.component import getAdapter
@@ -151,9 +152,7 @@ def get_category_icon_url(category):
 
     # do not use restrictedTraverse or getMultiAdapter to get the "@@images" view
     # because when used with plone.app.async, as there is no REQUEST, it fails.
-    from collective.iconifiedcategory.browser.views import ImageDataModifiedImageScaling
-
-    images = ImageDataModifiedImageScaling(obj, getattr(obj, "REQUEST", None))
+    images = ImageScaling(obj, getattr(obj, "REQUEST", None))
     scale = images.scale(scale="listing")
 
     return "{0}/@@images/{1}".format(

@@ -6,13 +6,14 @@ from collective.iconifiedcategory import HAS_DOCUMENTVIEWER
 from collective.iconifiedcategory.behaviors.iconifiedcategorization import (
     IIconifiedCategorizationMarker,
 )
+from collective.iconifiedcategory.browser.views import CanViewAwareDisplayFile
+from collective.iconifiedcategory.browser.views import CanViewAwareDownload
+from collective.iconifiedcategory.browser.views import CanViewAwareFNWDownload
 from collective.iconifiedcategory.interfaces import IIconifiedContent
 from collective.iconifiedcategory.tests.adapters import TestingCategorizedObjectAdapter
 from collective.iconifiedcategory.tests.base import BaseTestCase
 from collective.iconifiedcategory.tests.base import skip_without_documentviewer
-from collective.iconifiedcategory.utils import get_category_icon_url
 from collective.iconifiedcategory.utils import get_category_object
-from DateTime import DateTime
 from OFS.interfaces import IItem
 from plone import api
 from plone.app.testing import login
@@ -20,11 +21,7 @@ from plone.app.testing import logout
 from plone.app.testing.interfaces import TEST_USER_NAME
 from Products.CMFCore.permissions import View
 from zope.configuration import xmlconfig
-from zope.event import notify
-from zope.lifecycleevent import ObjectModifiedEvent
 from zope.publisher.interfaces.browser import IBrowserRequest
-
-import transaction
 
 
 def _restrict_view_and_trust_can_view(testcase, obj):
@@ -294,6 +291,13 @@ class TestCanViewAwareDownload(BaseTestCase):
         # it is also the case as IIconifiedContent.can_view adapter returns True by default
         file_obj = self.portal["file_txt"]
         img_obj = self.portal["image"]
+        # the package views win over the plone.namedfile ones
+        self.assertIsInstance(
+            file_obj.restrictedTraverse("@@download"), CanViewAwareDownload
+        )
+        self.assertIsInstance(
+            file_obj.restrictedTraverse("@@display-file"), CanViewAwareDisplayFile
+        )
         self.assertTrue(file_obj.restrictedTraverse("@@download")())
         self.assertTrue(file_obj.restrictedTraverse("@@display-file")())
         self.assertTrue(
@@ -421,36 +425,13 @@ class TestCanViewAwareFNWDownload(BaseTestCase):
         img_obj.manage_permission(View, ["Manager"])
         file_download = "view/++widget++form.widgets.file/@@download"
         img_download = "view/++widget++form.widgets.image/@@download"
+        # the package view wins over the plone.formwidget.namedfile one
+        self.assertIsInstance(
+            file_obj.unrestrictedTraverse(file_download), CanViewAwareFNWDownload
+        )
         self.assertTrue(file_obj.unrestrictedTraverse(file_download)())
         self.assertTrue(img_obj.unrestrictedTraverse(img_download)())
         file_obj.confidential = True
         img_obj.confidential = True
         self.assertRaises(Unauthorized, file_obj.unrestrictedTraverse(file_download))
         self.assertRaises(Unauthorized, img_obj.unrestrictedTraverse(img_download))
-
-
-class TestImageDataModifiedImageScaling(BaseTestCase):
-
-    def test_modified(self):
-        """The icon file modification date is used, not the category one,
-        so editing a category does not change the icon url."""
-        category = self.config["group-1"]["category-1-1"]
-        transaction.commit()
-        modified = category.restrictedTraverse("@@images").modified()
-        self.assertEqual(modified, DateTime(category.icon._p_mtime).millis())
-        icon_url = get_category_icon_url(category)
-        # edit the category
-        category.setTitle("Category 1-1 edited")
-        notify(ObjectModifiedEvent(category))
-        transaction.commit()
-        self.assertNotEqual(category._p_mtime, category.icon._p_mtime)
-        self.assertEqual(category.restrictedTraverse("@@images").modified(), modified)
-        self.assertEqual(get_category_icon_url(category), icon_url)
-        # change the icon
-        category.icon = self.icon
-        notify(ObjectModifiedEvent(category))
-        transaction.commit()
-        self.assertNotEqual(
-            category.restrictedTraverse("@@images").modified(), modified
-        )
-        self.assertNotEqual(get_category_icon_url(category), icon_url)

@@ -11,6 +11,9 @@ Changelog
   [chris-adam]
 - Dropped support for Python 3.10.
   [chris-adam]
+- Removed the `@@images` override of categories (`ImageDataModifiedImageScaling`):
+  plone.namedfile 6 already uses the icon file modification date.
+  [chris-adam]
 
 
 0.78 (2026-12-04)

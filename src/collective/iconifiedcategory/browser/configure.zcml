@@ -365,14 +365,6 @@
     permission="cmf.ManagePortal"
     />
 
-  <browser:page
-      name="images"
-      for="collective.iconifiedcategory.interfaces.IICImageScaleTraversable"
-      class=".views.ImageDataModifiedImageScaling"
-      allowed_attributes="scale"
-      permission="zope2.View"
-      />
-
   <browser:viewletManager
       name="collective.iconifiedcategory.belowcategorizedelements"
       provides="..interfaces.IBelowCategorizedElementsManager"

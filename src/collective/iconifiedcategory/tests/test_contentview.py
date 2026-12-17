@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
 
+from collective.iconifiedcategory.browser.contentview import BaseAddForm
+from collective.iconifiedcategory.browser.contentview import BaseEditForm
+from collective.iconifiedcategory.browser.contentview import BaseView
 from collective.iconifiedcategory.tests.base import BaseTestCase
 
 
@@ -42,7 +45,13 @@ class TestFormMixin(ContentViewTestCase):
         )
         for view in views:
             view()
-        return [view.form_instance for view in views]
+        forms = [view.form_instance for view in views]
+        # the package forms win over the plone.dexterity ones
+        self.assertEqual(
+            [form.__class__ for form in forms],
+            [BaseAddForm, BaseAddForm, BaseEditForm, BaseEditForm],
+        )
+        return forms
 
     def _modes(self, form):
         return dict([(name, form.widgets[name].mode) for name in FLAG_FIELDS])
@@ -76,6 +85,8 @@ class TestBaseView(ContentViewTestCase):
 
     def _displayed(self, obj):
         view = obj.restrictedTraverse("@@view")
+        # the package view wins over the plone.dexterity one
+        self.assertIsInstance(view, BaseView)
         view()
         return [name for name in FLAG_FIELDS if name in view.widgets]
 

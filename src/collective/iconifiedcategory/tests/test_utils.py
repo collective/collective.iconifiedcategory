@@ -781,6 +781,18 @@ class TestUtils(BaseTestCase):
         self.assertEqual(
             doc_icon_url, "config/group-1/category-x/@@images/{0}".format(scale)
         )
+        # the icon file modification date is used, not the category one,
+        # so editing a category does not change the icon url
+        category.setTitle("Category X edited")
+        notify(ObjectModifiedEvent(category))
+        transaction.commit()
+        self.assertNotEqual(category._p_mtime, category.icon._p_mtime)
+        self.assertEqual(utils.get_category_icon_url(category), doc_icon_url)
+        # changing the icon changes the url
+        category.icon = self.icon
+        notify(ObjectModifiedEvent(category))
+        transaction.commit()
+        self.assertNotEqual(utils.get_category_icon_url(category), doc_icon_url)
 
     def test_get_ordered_categories(self):
         """Test that caching is behaving correctly."""
